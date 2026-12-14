@@ -175,14 +175,32 @@ create_pr_once() {
 
     echo "A criar Pull Request para $branch..." >&2
 
-    # Uma única tentativa de criação.
-    # Se a resposta da rede falhar, voltamos a consultar.
-    gh pr create \
-        --title "PR Automático - $branch" \
-        --body "Pull Request criada pelo auto_pr.sh 2.2." \
-        --base "$BASE_BRANCH" \
-        --head "$branch" >&2 || true
+    local create_out=""
+    local pr_number=""
+    local pr_state=""
 
+    # Uma única tentativa de criação, capturando o URL da PR se disponível.
+    create_out="$(
+        gh pr create \
+            --title "PR Automático - $branch" \
+            --body "Pull Request criada pelo auto_pr.sh 2.2." \
+            --base "$BASE_BRANCH" \
+            --head "$branch" 2>&1 || true
+    )"
+    printf '%s\n' "$create_out" >&2
+
+    if [[ "$create_out" =~ /pull/([0-9]+) ]]; then
+        pr_number="${BASH_REMATCH[1]}"
+        for ((attempt=1; attempt<=MAX_RETRIES; attempt++)); do
+            if pr_state="$(get_pr_state "$pr_number" 2>/dev/null)" && [[ -n "$pr_state" ]]; then
+                printf '%s|%s\n' "$pr_number" "$pr_state"
+                return 0
+            fi
+            sleep "$RETRY_DELAY"
+        done
+    fi
+
+    # Fallback caso a resposta de rede tenha falhado antes de devolver o URL.
     for ((attempt=1; attempt<=MAX_RETRIES; attempt++)); do
         pr_data="$(find_pr "$branch")" || {
             sleep "$RETRY_DELAY"
@@ -368,8 +386,8 @@ recover_branches() {
 
     mapfile -t branches < <(
         {
-            git for-each-ref --format='%(refname:short)' refs/heads/pr-auto-
-            git for-each-ref --format='%(refname:short)' refs/remotes/origin/pr-auto- |
+            git for-each-ref --format='%(refname:short)' 'refs/heads/pr-auto-*'
+            git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/pr-auto-*' |
                 sed 's#^origin/##'
         } | sort -u
     )
