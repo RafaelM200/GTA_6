@@ -157,7 +157,7 @@ create_pr_once() {
         --title "PR Automático - $branch" \
         --body "Pull Request criada pelo auto_pr.sh 2.1." \
         --base "$BASE_BRANCH" \
-        --head "$branch" || true
+        --head "$branch" >&2 || true
 
     for ((attempt=1; attempt<=MAX_RETRIES; attempt++)); do
         pr_data="$(find_pr "$branch")" || {
