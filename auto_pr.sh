@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 
 # ==========================================
-# AUTO PR 2.1
+# AUTO PR 2.2
 # ==========================================
 
 BASE_BRANCH="main"
@@ -110,6 +110,26 @@ find_pr() {
         --jq '.[0] | if . == null then "" else "\(.number)|\(.state)" end'
 }
 
+# Repetir consultas ao GitHub quando existir uma falha temporária.
+find_pr_retry() {
+    local branch="$1"
+    local attempt
+    local pr_data=""
+
+    for ((attempt=1; attempt<=MAX_RETRIES; attempt++)); do
+        if pr_data="$(find_pr "$branch")"; then
+            printf '%s\n' "$pr_data"
+            return 0
+        fi
+
+        echo "Aviso: falha ao consultar a PR (tentativa $attempt/$MAX_RETRIES)." >&2
+        sleep "$RETRY_DELAY"
+    done
+
+    echo "Erro: não foi possível consultar o GitHub após várias tentativas." >&2
+    return 1
+}
+
 get_pr_state() {
     gh pr view "$1" --json state --jq '.state'
 }
@@ -117,22 +137,26 @@ get_pr_state() {
 wait_for_merge() {
     local pr_number="$1"
     local attempt
+    local state=""
 
     for ((attempt=1; attempt<=MAX_RETRIES; attempt++)); do
-        local state=""
-        state="$(get_pr_state "$pr_number" 2>/dev/null || true)"
+        if state="$(get_pr_state "$pr_number")"; then
+            if [[ "$state" == "MERGED" ]]; then
+                return 0
+            fi
 
-        if [[ "$state" == "MERGED" ]]; then
-            return 0
-        fi
-
-        if [[ "$state" == "CLOSED" ]]; then
-            return 1
+            if [[ "$state" == "CLOSED" ]]; then
+                echo "A PR #$pr_number foi fechada sem integração." >&2
+                return 1
+            fi
+        else
+            echo "Aviso: não foi possível consultar o estado da PR #$pr_number (tentativa $attempt/$MAX_RETRIES)." >&2
         fi
 
         sleep "$RETRY_DELAY"
     done
 
+    echo "Erro: não foi possível confirmar a integração da PR #$pr_number." >&2
     return 1
 }
 
@@ -142,7 +166,7 @@ create_pr_once() {
     local attempt
 
     # Consultar antes de criar: evita PRs duplicadas.
-    pr_data="$(find_pr "$branch")" || return 1
+    pr_data="$(find_pr_retry "$branch")" || return 1
 
     if [[ -n "$pr_data" ]]; then
         printf '%s\n' "$pr_data"
@@ -155,7 +179,7 @@ create_pr_once() {
     # Se a resposta da rede falhar, voltamos a consultar.
     gh pr create \
         --title "PR Automático - $branch" \
-        --body "Pull Request criada pelo auto_pr.sh 2.1." \
+        --body "Pull Request criada pelo auto_pr.sh 2.2." \
         --base "$BASE_BRANCH" \
         --head "$branch" >&2 || true
 
@@ -186,8 +210,8 @@ process_branch() {
     echo "A processar branch: $branch"
 
     # Verificar primeiro se já existe uma PR.
-    pr_data="$(find_pr "$branch")" || {
-        csv_log "$branch" "" "FAILED" "Falha ao consultar PR"
+    pr_data="$(find_pr_retry "$branch")" || {
+        csv_log "$branch" "" "FAILED" "Falha ao consultar PR após várias tentativas"
         return 1
     }
 
@@ -198,6 +222,7 @@ process_branch() {
         if [[ "$pr_state" == "MERGED" ]]; then
             echo "PR #$pr_number já integrada."
             csv_log "$branch" "$pr_number" "MERGED" "Já integrada"
+            git push origin --delete "$branch" 2>/dev/null || true
             return 0
         fi
 
@@ -227,6 +252,7 @@ process_branch() {
 
     if [[ "$pr_state" == "MERGED" ]]; then
         csv_log "$branch" "$pr_number" "MERGED" "Já integrada"
+        git push origin --delete "$branch" 2>/dev/null || true
         return 0
     fi
 
@@ -239,7 +265,11 @@ process_branch() {
 
     # Não repetir cegamente o merge: pode ter sido concluído
     # no GitHub mesmo que a ligação tenha falhado.
-    gh pr merge "$pr_number" --merge || true
+    if ! gh pr merge "$pr_number" --merge; then
+        echo "Aviso: primeira tentativa de merge falhou. A aguardar ${RETRY_DELAY}s para confirmar ou repetir..."
+        sleep "$RETRY_DELAY"
+        gh pr merge "$pr_number" --merge || true
+    fi
 
     if ! wait_for_merge "$pr_number"; then
         echo "Não foi possível confirmar a integração."
@@ -331,7 +361,7 @@ recover_branches() {
     echo "RECUPERAÇÃO DE BRANCHES"
     echo "=========================================="
 
-    retry git fetch origin || {
+    retry git fetch --prune origin || {
         FAILURES=$((FAILURES + 1))
         return 1
     }
@@ -382,7 +412,7 @@ recover_branches() {
 
 echo
 echo "=========================================="
-echo "AUTO PR 2.1"
+echo "AUTO PR 2.2"
 echo "=========================================="
 
 check_dependencies
@@ -415,7 +445,7 @@ fi
 
 echo
 echo "=========================================="
-echo "AUTO PR 2.1 - RESULTADO"
+echo "AUTO PR 2.2 - RESULTADO"
 echo "=========================================="
 echo "PRs integradas: $SUCCESS"
 echo "Falhas: $FAILURES"
