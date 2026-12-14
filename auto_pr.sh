@@ -10,6 +10,7 @@ BASE_BRANCH="main"
 MAX_RETRIES=5
 RETRY_DELAY=5
 REPORT_DIR="reports"
+CO_AUTHOR="RafaelM200 <rafaelm20@proton.me>"
 DATE_ID="$(date +"%Y%m%d_%H%M%S")_$$"
 
 SUCCESS=0
@@ -346,7 +347,12 @@ create_prs() {
         echo "Automatização $DATE_ID - PR $i" >> log_prs.txt
         git add log_prs.txt
 
-        if ! git commit -m "chore: atualização automática #$i"; then
+        local commit_msg="chore: atualização automática #$i"
+        if [[ -n "$CO_AUTHOR" ]]; then
+            commit_msg+=$'\n\nCo-authored-by: '"$CO_AUTHOR"
+        fi
+
+        if ! git commit -m "$commit_msg"; then
             echo "Falha ao criar commit. A preservar a branch."
             csv_log "$branch" "" "FAILED" "Falha no commit"
             FAILURES=$((FAILURES + 1))
