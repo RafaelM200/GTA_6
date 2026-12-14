@@ -10,7 +10,7 @@ BASE_BRANCH="main"
 MAX_RETRIES=5
 RETRY_DELAY=5
 REPORT_DIR="reports"
-CO_AUTHOR="AfonsoD12 <369142023+AfonsoD12@users.noreply.github.com>"
+CO_AUTHOR="MarcioSoares33 <369154091+MarcioSoares33@users.noreply.github.com>"
 DATE_ID="$(date +"%Y%m%d_%H%M%S")_$$"
 
 SUCCESS=0
