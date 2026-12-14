@@ -105,7 +105,7 @@ find_pr() {
 
     gh pr list \
         --state all \
-        --head "$REPO_OWNER:$branch" \
+        --head "$branch" \
         --json number,state \
         --jq '.[0] | if . == null then "" else "\(.number)|\(.state)" end'
 }
@@ -407,6 +407,19 @@ recover_branches() {
             git checkout -b "$branch" --track "origin/$branch"
         else
             continue
+        fi
+
+        if [[ "$(git rev-list --count "origin/$BASE_BRANCH..HEAD")" -eq 0 ]]; then
+            echo "A branch $branch já está integrada em $BASE_BRANCH (0 commits à frente). A limpar..."
+            csv_log "$branch" "" "MERGED" "Já integrada em $BASE_BRANCH (sem commits pendentes)"
+            git push origin --delete "$branch" 2>/dev/null || true
+            if cleanup_local_branch "$branch"; then
+                SUCCESS=$((SUCCESS + 1))
+                continue
+            else
+                FAILURES=$((FAILURES + 1))
+                break
+            fi
         fi
 
         if process_branch "$branch"; then
