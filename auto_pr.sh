@@ -10,7 +10,7 @@ BASE_BRANCH="main"
 MAX_RETRIES=5
 RETRY_DELAY=5
 REPORT_DIR="reports"
-CO_AUTHOR="RafaelM200 <rafaelm20@proton.me>"
+CO_AUTHOR="octocat <octocat@github.com>"
 DATE_ID="$(date +"%Y%m%d_%H%M%S")_$$"
 
 SUCCESS=0
