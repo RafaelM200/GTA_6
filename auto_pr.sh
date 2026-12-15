@@ -10,7 +10,7 @@ BASE_BRANCH="main"
 MAX_RETRIES=5
 RETRY_DELAY=5
 REPORT_DIR="reports"
-CO_AUTHOR="LuisCoelho9 <369158275+LuisCoelho9@users.noreply.github.com>"
+CO_AUTHOR="RafaelM200 <209488176+RafaelM200@users.noreply.github.com>"
 DATE_ID="$(date +"%Y%m%d_%H%M%S")_$$"
 
 SUCCESS=0
@@ -352,7 +352,7 @@ create_prs() {
             commit_msg+=$'\n\nCo-authored-by: '"$CO_AUTHOR"
         fi
 
-        if ! git commit -m "$commit_msg"; then
+        if ! git commit --author="LuisCoelho9 <369158275+LuisCoelho9@users.noreply.github.com>" -m "$commit_msg"; then
             echo "Falha ao criar commit. A preservar a branch."
             csv_log "$branch" "" "FAILED" "Falha no commit"
             FAILURES=$((FAILURES + 1))
