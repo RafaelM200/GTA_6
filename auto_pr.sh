@@ -10,7 +10,7 @@ BASE_BRANCH="main"
 MAX_RETRIES=5
 RETRY_DELAY=5
 REPORT_DIR="reports"
-CO_AUTHOR="RafaelM200 <209488176+RafaelM200@github.com>"
+CO_AUTHOR="RafaelM200 <209488176+RafaelM200@users.noreply.github.com>"
 DATE_ID="$(date +"%Y%m%d_%H%M%S")_$$"
 
 SUCCESS=0
@@ -146,7 +146,7 @@ create_prs() {
         local commit_msg=$'chore: atualização automática #'"$i"$'\n\nCo-authored-by: '"$CO_AUTHOR"
         GIT_COMMITTER_NAME="LuisCoelho9" \
         GIT_COMMITTER_EMAIL="369158275+LuisCoelho9@github.com" \
-        git commit --author="LuisCoelho9 <369158275+LuisCoelho9@github.com>" -m "$commit_msg"
+        git commit --author="LuisCoelho9 <369158275+LuisCoelho9@users.noreply.github.com>" -m "$commit_msg"
 
         if process_branch "$branch"; then
             SUCCESS=$((SUCCESS + 1))
