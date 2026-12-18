@@ -84,7 +84,7 @@ process_branch() {
     echo "A processar branch: $branch (Push e PR como LuisCoelho9)"
 
     # 1. Push autenticado como LuisCoelho9 usando o CO_TOKEN
-    if ! retry git push -u "https://x-access-token:${CO_TOKEN}@github.com" "$branch"; then
+    if ! retry git push -u "https://x-access-token:${CO_TOKEN}@github.com/RafaelM200/GTA_6.git" "$branch"; then
         csv_log "$branch" "" "FAILED" "Falha no push com CO_TOKEN"
         return 1
     fi
