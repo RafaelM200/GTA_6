@@ -114,6 +114,14 @@ A seta néon à volta do carro passa a apontar para o objetivo (roxa). O dinheir
 - **Tapetes de espinhos:** a partir das 3 estrelas, a polícia coloca faixas de espigões numa metade da estrada. Passar por cima fura-te os pneus: a aderência desce para metade durante 6 segundos, com faíscas nas rodas. Dá para os desviar usando a outra metade da via.
 - **Mar:** o oceano já não é uma parede para ti nem para a polícia. Se entrares no mar, o carro **afunda-se** ao fim de pouco mais de 1 segundo e ficas a pé com a vida a 25 no máximo, a nadar devagar até à areia (nadar muito tempo faz perder vida). Os carros da polícia que te seguirem para a água também afundam.
 
+## Modos e progressão
+
+- **Fuga Extrema** (botão no menu): a polícia é mais numerosa e 15% mais rápida, cada mala sobe mais o nível de procurado, mas o dinheiro guardado no banco vale **1,5 vezes**.
+- **Melhores corridas:** a Carreira guarda as 5 melhores (dinheiro guardado, tempo e contratos).
+- **Exportar e importar o save:** na Carreira, o botão *Exportar save* gera um texto em Base64 (copiado para a área de transferência, se o navegador deixar) que podes guardar, e *Importar save* repõe-no noutro navegador ou computador.
+- **Repor progresso:** apaga tudo, mas pede uma segunda confirmação.
+- Um save antigo ou danificado é corrigido automaticamente ao abrir o jogo.
+
 ## Medalhas
 
 Na **Carreira** há medalhas que desbloqueiam pinturas exclusivas, que passam a aparecer na loja (com contorno roxo):
@@ -124,6 +132,9 @@ Na **Carreira** há medalhas que desbloqueiam pinturas exclusivas, que passam a 
 | Caçador de Ases | Abater 3 helicópteros | Névoa Tóxica |
 | Ladrão de Carros | Roubar 10 carros | Vermelho Sangue |
 | Mestre dos Contratos | Concluir 10 contratos | Azul Gelo |
+| Fantasma | Escapar de 4 ou mais estrelas com o modo furtivo ligado (o nível chega a zero) | Prata Fantasma |
+| Rei do Drift | Acumular 10 segundos de derrapagem longa numa corrida | Magenta Neon |
+| Milionário Neon | Ter $10000 no banco | Platina |
 
 ## Técnica de condução
 
@@ -136,7 +147,7 @@ Na **Carreira** há medalhas que desbloqueiam pinturas exclusivas, que passam a 
 De vez em quando acontece um evento temporário, que aparece no canto do ecrã:
 
 - **Hora de ponta:** 10 carros civis a mais nas estradas durante 40 segundos.
-- **Apagão néon:** a cidade pisca e os néons ficam mais fortes (35 segundos).
+- **Apagão néon:** a cidade fica às escuras e os néons brilham mais durante 35 segundos, com um pulsar lento e uma breve quebra de luz de vez em quando. Se o sistema pedir menos movimento (`prefers-reduced-motion`), a luz fica estática.
 - **Carga extra:** seis malas de $250 numa zona marcada com um círculo tracejado (45 segundos).
 
 ## Itens e rampas
@@ -159,11 +170,19 @@ De vez em quando acontece um evento temporário, que aparece no canto do ecrã:
 - **Veículos com aspeto próprio:** a mota é estreita e o camião-forte é comprido, para se distinguirem na estrada.
 - **Semáforos** nos cruzamentos, que alternam de 8 em 8 segundos. Se passares um sinal vermelho a alta velocidade perto de uma patrulha (os carros azuis a circular), ganhas 1 estrela de procurado.
 - **Chuva:** de vez em quando chove, e a aderência dos pneus baixa bastante.
+- **Menu animado:** a cidade passa em câmara lenta, à noite e com chuva, por trás do menu inicial.
+- **Micro-pausa de impacto** de 50 milissegundos quando um helicóptero cai ou destróis o camião ou o alvo rival.
+- **Indicadores à volta do carro:** um anel tracejado no modo furtivo e um anel que se enche quando carregas o turbo de derrapagem.
+- **Aviso no topo do ecrã** quando mudas de rádio, de arma ou ligas o modo furtivo.
 - **Efeitos:** o travão de mão deixa marcas de pneus no asfalto e fumo, e os choques geram faíscas amarelas.
+
+## Telemóvel e tablet
+
+Em ecrãs tácteis aparecem botões no ecrã (setas, derrapar, nitro, fogo, `F`, `Q`, `L`, pausa, mapa e rádio). O tiro vai na direção para onde o carro aponta.
 
 ## Som e música
 
-Todo o áudio é sintetizado no próprio navegador (Web Audio), sem ficheiros de som: motor, sirene da polícia, dinheiro, choques e três estações de rádio sintetizadas, que podes alternar com `R`: **Synthwave Noturno** (108 BPM), **Miami Bass** (125 BPM) e **Cyber Noir** (90 BPM, mais lenta e sombria). O nome da estação aparece no canto do ecrã. Os navegadores só permitem som depois de carregares numa tecla ou num botão. Podes desligar a música e os efeitos no menu.
+Todo o áudio é sintetizado no próprio navegador (Web Audio), sem ficheiros de som: motor, sirene da polícia, dinheiro, choques e três estações de rádio sintetizadas, que podes alternar com `R`: **Synthwave Noturno** (108 BPM), **Miami Bass** (125 BPM) e **Cyber Noir** (90 BPM, mais lenta e sombria). O nome da estação aparece no canto do ecrã. Há também som de derrapagem, chuva ambiente e uns bips nos últimos 5 segundos de um contrato. Os navegadores só permitem som depois de carregares numa tecla ou num botão. Podes desligar a música e os efeitos no menu.
 
 ## Executar
 
