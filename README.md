@@ -1,6 +1,6 @@
 # Fuga Neon
 
-Pequeno jogo de condução e fuga, em vista de cima, feito para correr no navegador. É um jogo **original**, inspirado no género dos jogos de mundo aberto com perseguições policiais. Não usa personagens, mapas, logótipos nem outros materiais de nenhum jogo existente e **não tem qualquer ligação à Rockstar Games nem à Take-Two**.
+Fuga Neon é um pequeno jogo de condução e fuga, em vista de cima, feito para correr no navegador. É um jogo **original**, inspirado no género dos jogos de mundo aberto com perseguições policiais. Não usa personagens, mapas, logótipos nem outros materiais de nenhum jogo existente e **não tem qualquer ligação à Rockstar Games nem à Take-Two**.
 
 ## Como jogar
 
